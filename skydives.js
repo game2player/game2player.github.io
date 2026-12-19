@@ -7,10 +7,9 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const DIFF = { vh: "very hard", h: "hard", m: "medium", e: "easy" };
 const CLIPS = [
-  { id: "dusk_child", game: "Dusk Child", d: "m", speed: "3×",
+  { id: "dusk_child", game: "Dusk Child", d: "m", speed: "8×",
     task: "Turn into living fire, find the giant statue and light it.",
-    s: "3:43 · benchmark run", h: "6:26 · one run",
-    replayNote: "The video shows a second run (1:22), excluded from the benchmark." },
+    s: "3:43 · benchmark run", h: "6:26 · one run" },
   { id: "kingdom_rush", game: "Kingdom Rush", d: "vh", speed: "5×", url: "https://www.newgrounds.com/portal/view/587194",
     task: "Win Southport with 3 stars, losing at most 2 of 20 lives.", s: "Done in 2:24", h: "Done in 5:03" },
   { id: "dominoir", game: "Dominoir", d: "vh", speed: "20×", url: "https://kawakubo.itch.io/dominoir",
