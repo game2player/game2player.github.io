@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive vs. Humans on PlayerBench · Game2Player</title>
+<meta name="description" content="We compared OpenAI’s real-time computer-use agent, Skydive, with 16 people on 287 tasks across 50 browser games.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skydive vs. Humans on PlayerBench">
+<meta property="og:description" content="We compared OpenAI’s real-time computer-use agent, Skydive, with 16 people on 287 tasks across 50 browser games.">
+<meta property="og:url" content="https://game2player.github.io/skydives.html">
+<meta property="og:image" content="https://game2player.github.io/assets/skydives/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skydive vs. Humans on PlayerBench">
+<meta name="twitter:description" content="We compared OpenAI’s real-time computer-use agent, Skydive, with 16 people on 287 tasks across 50 browser games.">
+<meta name="twitter:image" content="https://game2player.github.io/assets/skydives/share.png">
+<meta name="twitter:image:alt" content="Skydive vs. Humans. On 110 strategy and puzzle tasks, Skydive completed 77.3% and people completed 56.4%.">
+<link rel="icon" type="image/svg+xml" href="assets/logos/models/game2player.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Libre+Franklin:wght@400;500;600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261219-ref">
+<link rel="stylesheet" href="skydives.css?v=20261219k">
+</head>
+<body class="nav-on sky">
+<a class="skip" href="#overview">Skip to report</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8c0-1 1-1.5 1.9-1l13 8.2a1.2 1.2 0 0 1 0 2l-13 8.2c-.9.5-1.9 0-1.9-1z"/></symbol></svg>
+<nav class="topnav" id="topnav" aria-label="Report sections">
+  <div class="wrap">
+    <a class="brand name" href="index.html"><span class="g">Game</span><span class="n">2</span><span class="p">Player</span></a>
+    <select class="compact-control section-menu" id="section-menu" aria-label="Go to section"></select>
+    <div class="links" id="sky-links">
+      <a href="#overview">Overview</a><a href="#clip-human_vs_skydives">Rhythm test</a><a href="#performance">Performance</a><a href="#time">Time</a><a href="#games">Game analysis</a><a href="#realtime">Real time vs paused</a><a href="#clips">Demos</a><a href="#methods">Methods</a>
+    </div>
+    <div class="acts"><a class="btn sm" href="index.html">← Back to Game2Player</a></div>
+  </div>
+</nav>
+<main>
+<section id="overview" class="wrap hero">
+  <header>
+    <div class="kicker"><span class="playerbench"><span class="pb-player">Player</span>Bench</span><i></i> Real-time evaluation</div>
+    <h1><span class="agent">Skydive</span> <span class="versus">vs.</span> <span class="human">Humans</span></h1>
+    <p class="dek">How does OpenAI’s real-time computer-use agent compare with people in browser games?</p>
+    <p>We tested <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">Skydive</a> and 16 people on 287 PlayerBench tasks. Each had 10 minutes per task, with no pauses to decide what to do next. Skydive’s largest lead was in strategy and puzzle games.</p>
+    <div class="actions"><a href="#performance" class="btn primary">Explore results <span aria-hidden="true">↓</span></a><a class="btn" id="watch-comparison" href="#clip-human_vs_skydives"><svg class="i"><use href="#play"/></svg>Watch the rhythm duel</a></div>
+    <ul class="findings" aria-label="Key findings">
+      <li><strong>Skydive completed more tasks</strong> overall (<strong class="agent">59.2%</strong>&nbsp;vs.&nbsp;<strong class="human">51.9%</strong>).</li>
+      <li>In strategy and puzzle games, <strong>Skydive completed more tasks</strong> (<strong class="agent">77.3%</strong>&nbsp;vs.&nbsp;<strong class="human">56.4%</strong>) and <strong>was faster</strong> on <strong class="agent">50 of the 56</strong> both sides finished.</li>
+      <li><strong>People completed slightly more</strong> timing tasks (<strong class="human">47.4%</strong>&nbsp;vs.&nbsp;<strong class="agent">44.2%</strong>).</li>
+    </ul>
+  </header>
+  <div class="feature" id="featured" aria-label="Featured gameplay">
+    <button id="feature-play" class="poster" data-watch="kingdom_rush" aria-label="Play Kingdom Rush">
+      <img src="assets/skydives/clips/feature-kingdom_rush.jpg" fetchpriority="high" alt="">
+      <span class="playmark"><svg><use href="#play"/></svg></span>
+      <span class="poster-text" aria-live="polite"><strong>Kingdom Rush</strong><small>Three stars · Skydive 2:24 · Human 5:03</small></span>
+      <span class="speed">5× speed</span>
+    </button>
+    <div id="featured-list" aria-label="Choose a featured run"></div>
+  </div>
+</section>
+<noscript><div class="wrap">Enable JavaScript to explore the charts and recordings. The study design and primary findings are also summarized below.</div></noscript>
+<section id="clip-human_vs_skydives" class="wrap rhythm">
+  <div class="kicker"><span class="playerbench">A Dance of Fire and Ice</span><i></i> 2-X · Offbeats</div>
+  <div class="heading">
+    <h2>More attempts, 49 seconds faster</h2>
+    <div class="seg" role="group" aria-label="Choose a replay">
+      <button id="duel" aria-pressed="true" aria-controls="rhythm-video">Human vs. Skydive</button>
+      <button id="retry" aria-pressed="false" aria-controls="rhythm-video">Attempt 4 vs. 22</button>
+    </div>
+  </div>
+  <p class="introtext">Players must press Space just as the orbiting planet reaches each tile. This tests how precisely they can keep a beat and how quickly they can adjust when the rhythm changes.</p>
+  <div class="rhythm-grid">
+    <div>
+      <video id="rhythm-video" playsinline controls preload="none" poster="assets/skydives/clips/offbeats_progress.jpg" aria-label="Human and Skydive progress on Offbeats" aria-describedby="replay-note"></video>
+      <p id="replay-note" class="footnote" aria-live="polite"></p>
+      <p id="finish-note" class="footnote">Both winning attempts took 61.7 seconds from the restart countdown to the clear. From tile 4, each took about 58 seconds.</p>
+    </div>
+    <div class="case-text">
+      <div id="duel-text">
+        <h3>How Skydive adapted after a miss</h3>
+        <p>On attempt 4, Skydive missed the tempo change at tile 69. It kept trying. On attempt 22, it cut the time between taps in half at the same turn and cleared all 145 tiles.</p>
+        <div class="duel-grid">
+          <div><b class="human">Human</b><strong>4:43.4</strong><span>12 attempts</span></div>
+          <div><b class="agent">Skydive</b><strong>3:54.4</strong><span>22 attempts</span></div>
+        </div>
+        <p>Why did more attempts take less time? In 11 of Skydive’s 21 misses, the counter still read 0/145. Skydive began its winning attempt at 2:52.7, a full 49 seconds before the human at 3:41.7.</p>
+        <button class="btn primary" id="compare-retries"><svg class="i"><use href="#play"/></svg>Watch the timing change · 14 s</button>
+      </div>
+      <div id="retry-text" hidden>
+        <h3>What changed at tile 69?</h3>
+        <p>At tile 65, the beat slows to one tap every 1.5 seconds. Four tiles later, the next tap comes twice as fast.</p>
+        <div class="run-note"><b>Attempt 4</b><p>Skydive misses the faster beat. The counter stops at tile 69.</p></div>
+        <div class="run-note"><b>Attempt 22</b><p>Skydive reaches tile 70 in 0.73 seconds, keeps the faster rhythm and goes on to finish the level.</p></div>
+        <p>The timing change is consistent with learning from a missed beat during play. The recording alone cannot tell us how Skydive made that adjustment.</p>
+        <button class="btn" id="compare-players"><svg class="i"><use href="#play"/></svg>Watch the full comparison</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="performance"><div class="wrap">
+  <div class="heading"><h2>Task completion</h2><div class="key"></div></div>
+  <p class="introtext">Skydive completed 59.2% of tasks, compared with 51.9% for participants. The overall difference remains uncertain. The clearest difference appeared in the 110 strategy and puzzle tasks.</p>
+  <div id="headline"></div>
+  <p class="footnote">Gaps are in percentage points (pp), Skydive minus humans. CI denotes the 95% confidence interval. We grouped games after seeing some results. The two genre groups exclude 23 management and story tasks. <a href="#methods">How we measured this ↓</a></p>
+</div></section>
+<section class="wrap part" id="types">
+  <div class="heading"><h2>Where the gap opens up</h2><div data-switch="types"></div></div>
+  <p class="introtext">Strategy games showed the largest difference in completion. Switch to progress to see how far each side got, including unfinished tasks.</p>
+  <div class="key"></div>
+  <div id="ch-types"></div>
+  <details class="fold"><summary>How reliable are the differences?</summary>
+    <p>Each line shows the middle 95% of completion gaps we saw when we varied the mix of games. Zero means a tie. If a line crosses zero, either side could lead.</p>
+    <div id="ch-intervals"></div>
+  </details>
+  <div id="progress" class="subpart">
+    <h3>Progress beyond a pass or fail</h3>
+    <p>On strategy and puzzle tasks, Skydive got further on 43 tasks and people on 9. On timing-intensive tasks, people got further on 49 and Skydive on 37.</p>
+    <div class="progress-grid">
+      <div><h4>Who got further?</h4><div class="key triple"></div><div id="ch-ahead"></div>
+        <small>Differences under 0.5 percentage points count as ties. Most ties were joint completions.</small></div>
+      <div><h4>Average progress on unfinished tasks</h4><div class="key"></div><div id="ch-fails"></div>
+        <small>Each average uses tasks with no successful run for that side. The two sets can differ.</small></div>
+    </div>
+    <details class="fold"><summary>View progress statistics by genre</summary><div id="progress-table"></div></details>
+  </div>
+</section>
+<section class="band" id="time"><div class="wrap">
+  <div class="heading"><h2>How much does time matter?</h2><label class="field">Task group <select id="curve-group"><option value="1">Strategy &amp; puzzle</option><option value="2">Timing-intensive</option><option value="0">All tasks</option></select></label></div>
+  <p class="introtext" id="curve-caption">After five minutes, Skydive had completed 66.4% of the strategy and puzzle tasks. Participants reached 56.4% by the end of ten minutes.</p>
+  <div class="time-grid"><div>
+    <div class="heading"><h3>Completion over time</h3><div class="key"></div></div>
+    <div id="curve"></div>
+    <div class="slider"><label for="moment">Time limit</label><input type="range" min="0" max="600" step="1" value="300" id="moment"><output for="moment" id="stamp">5:00</output></div>
+  </div><div class="readout" id="time-summary" aria-live="polite"></div></div>
+  <p class="footnote">Move the slider or point at the curve to change the cutoff. For repeated human runs, we use the task’s average time and completion rate. <a href="#methods">See methods</a></p>
+  <div class="subpart">
+    <h3>When both sides finished</h3>
+    <p>Skydive was faster on 84 of the 121 tasks both sides completed. Median times were 64 seconds for Skydive and 97 seconds for people.</p>
+    <div class="time-grid scatter-grid">
+      <div><div class="scatter-key"><span>Strategy &amp; puzzle</span><span>Timing-intensive</span><span>Management &amp; story</span></div>
+        <div id="ch-scatter"></div><small>Each point represents one shared completion. Both axes use a logarithmic scale. Select a point to inspect a task.</small>
+        <div id="point-info" aria-live="polite"></div></div>
+      <div><h4>Median time by genre</h4><div class="key"></div><div id="ch-median"></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="wrap part" id="games">
+  <div id="difficulty">
+    <div class="heading"><h2>Performance by difficulty</h2><div data-switch="difficulty"></div></div>
+    <p class="introtext">Both sides completed fewer tasks as difficulty increased. Of the 17 very hard tasks, Skydive completed three and participants completed two. Only one was completed by both.</p>
+    <div class="key"></div><div id="ch-difficulty"></div>
+  </div>
+  <div id="by-game" class="subpart">
+    <div class="heading"><h3>Game by game</h3><div data-switch="games"></div></div>
+    <p id="games-count"></p>
+    <div class="filterbar"><input id="search" type="search" placeholder="Search 50 games" aria-label="Search games"><select id="genre" aria-label="Filter by genre"><option value="">All genres</option></select><span id="match-count" role="status"></span></div>
+    <div class="key"></div><div id="ch-games"></div>
+    <button type="button" class="btn" id="expand-games">View all 50 games</button>
+    <p class="footnote">Each game has 2–10 tasks. Bars show the difference in percentage points. Select a play icon to watch the matching run.</p>
+  </div>
+</section>
+<section class="band" id="realtime"><div class="wrap">
+  <h2>Real time vs paused</h2>
+  <p class="introtext">Skydive and humans played continuously for up to 10 minutes per task. For ranked models on the <a href="index.html#leaderboard">PlayerBench leaderboard</a>, the game paused between decisions. The different time and action limits make this a reference comparison.</p>
+  <div id="ch-realtime"></div>
+  <p class="footnote">All five rows use the leaderboard’s scoring rules. Success gives each task equal weight. Progress gives each game equal weight. The three paused configurations had the highest success rates in this snapshot.</p>
+</div></section>
+<section class="wrap part" id="clips">
+  <div class="heading"><h2>Gameplay demos</h2><div class="filterbar"><select id="outcome" aria-label="Filter by Skydive result"><option value="">All outcomes</option><option value="yes">Completed</option><option value="no">Unfinished</option></select><select id="level" aria-label="Filter by difficulty"><option value="">All difficulties</option></select><select id="category" aria-label="Filter demos by genre"><option value="">All genres</option></select></div></div>
+  <p class="introtext">Selected Skydive runs, including near misses and timeouts. The comparison on each clip is one participant’s result on that task. Playback speed is marked on each video. <a href="#clip-human_vs_skydives">Compare the rhythm-game runs ↑</a></p>
+  <div id="demo-count" role="status"></div><div id="clip-grid"></div>
+  <button class="btn" id="more-clips">Show more demos</button>
+</section>
+<section class="band" id="methods"><div class="wrap">
+  <h2>Methods and limitations</h2>
+  <p class="introtext">Skydive is a real-time computer-use agent (CUA). <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI’s product overview</a> describes a live desktop video feed and reports speed tests with GPT‑6.1 Terra.</p>
+  <p class="introtext">In our evaluation, Skydive saw only the screen and used the keyboard and mouse. It had no access to internal game state. We used that state only for scoring. The 50 PlayerBench games were held out of Game2Player training.</p>
+  <div class="method-grid" id="caveats">
+    <article><h3>Participants and runs</h3><p>16 people contributed 302 runs. Of 287 tasks, 274 had a single human run. Gaming experience was not measured.</p><p>The benchmark included 291 Skydive runs. Four tasks had two runs each, and we kept the better result. We averaged human runs within each task. The extra Dusk Child demo was recorded separately and excluded from scoring.</p></article>
+    <article><h3>Scoring and timing</h3><p>Success measures completion. Progress is a 0–100% score computed from the game’s internal state. The time limit was 10 minutes per run, excluding loading. Participants could stop early.</p><p>Including failures, mean time was 247 seconds for Skydive and 244 seconds for people. Two Skydive recordings were unusually short, one lasting 33 seconds and one interrupted after 280 seconds.</p></article>
+    <article><h3>Would the lead hold up?</h3>
+      <p>Skydive led by 7.3 percentage points overall. When we varied the mix of games, the middle 95% of results ranged from a 0.5-point lead for humans to a 15.4-point lead for Skydive. That range includes a tie.</p>
+      <p>We used the same players’ results throughout. A different set of players could change the gap. We also chose the genre groups after seeing some results, so those patterns need a fresh test.</p>
+    </article>
+  </div>
+  <details class="fold"><summary>How we calculated the 95% intervals</summary>
+    <p>We randomly picked 50 games from the 50 we tested, allowing repeats. For example, a sample could include Dusk Child twice and leave out Snug. Each time we picked a game, we included all its tasks. We then calculated the difference in completion rates, giving each task equal weight.</p>
+    <p>We repeated this process 50,000 times using the recorded results. The interval runs from the 2.5th to the 97.5th percentile of those differences. For each genre or group, we drew only from its games and kept its original game count.</p>
+    <p>These intervals reflect how the mix of games affects the gap. They do not measure how much the gap might change with different players or account for how we chose the genre groups.</p>
+  </details>
+  <details class="fold"><summary>Full results by group and genre</summary><div id="all-results"></div><p>Mean times include unsuccessful runs. The last two columns use only tasks completed by both sides. All pairs list Skydive first.</p></details>
+  <details class="fold"><summary>Genre definitions and time calculations</summary>
+    <p>Strategy and puzzle combines strategy, cards, tower defense, puzzles and memory. Timing-intensive combines platformers, shooters, action, rhythm, sports and racing. The overall score includes 23 additional management and story tasks.</p>
+    <p>For a time cutoff, each task contributes its completion rate once its recorded time falls within the cutoff. Repeated human runs use the mean time, so the curve approximates an individual-run cutoff. Median times and the scatter plot use only tasks completed by both sides.</p>
+  </details>
+  <details class="fold"><summary>Game credits</summary><p id="credits"></p></details>
+</div></section>
+</main>
+<footer class="wrap foot"><a href="index.html">← Back to Game2Player</a><a href="#overview">Back to top ↑</a></footer>
+<dialog id="player" aria-labelledby="player-name"><div class="player-head"><h3 id="player-name"></h3><button id="close" aria-label="Close video">×</button></div><video playsinline controls preload="none"></video><div id="player-info"></div></dialog>
+<script src="assets/skydives/data.js?v=20261219"></script>
+<script src="assets/skydives/report-data.js?v=20261219h"></script>
+<script src="skydives.js?v=20261219h"></script>
+</body>
+</html>

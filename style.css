@@ -971,3 +971,13 @@ select {
 .affiliation-logos .logo-northwestern { width: 128px; }
 .affiliation-logos .logo-ibm { width: 54px; }
 @media (max-width: 700px) { .affiliation-logos { gap: 6px 14px; } }
+
+/* reference rows on the leaderboard: real-time play under another protocol, not ranked */
+.lb tr.row-ref td { background: var(--turn-wash); border-top: 1px dashed var(--turn-mid); border-bottom: 1px dashed var(--turn-mid); }
+.lb tr.row-ref td.rk { color: var(--ink-3); }
+.lb tr.row-ref b a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: .16em; }
+.lb tr.row-ref b a:hover { color: var(--turn-ink); text-decoration-color: currentColor; }
+.lb tr.row-ref .bar i { background: repeating-linear-gradient(45deg, var(--turn) 0 4px, var(--turn-mid) 4px 7px); }
+.lb .ref-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; border: 1px solid var(--turn-mid); border-radius: 4px; font: 500 11px/1.2 var(--mono); color: var(--turn-ink); vertical-align: 1px; }
+.boards .lb .ref-tag { display: inline-block; }
+.ref-inline { padding: 1px 6px; border: 1px solid var(--turn-mid); border-radius: 4px; font: 500 13px/1.2 var(--mono); color: var(--turn-ink); background: var(--turn-wash); }

@@ -1,0 +1,344 @@
+/* PlayerBench report. Site typography, palette, navigation and controls come from style.css. */
+body.sky { padding-top:var(--nav); --ink-3:#606a79; --sky-s:var(--player); --sky-h:var(--turn); font-variant-numeric:tabular-nums; }
+.sky :is(section,article,details,div)[id] { scroll-margin-top:calc(var(--nav) + 22px); }
+.sky [hidden] { display:none!important }
+.sky main :is(h1,h2,h3,h4,p,dl,dd),.sky dialog :is(h3,p,dl,dd) { margin:0 }
+.sky h2,.sky h3,.sky h4 { text-wrap:balance; letter-spacing:-.018em; line-height:1.24 }
+.sky h2 { font-size:clamp(27px,2.65vw,36px); }
+.sky h3 { font-size:23px }
+.sky h4 { font-size:17px }
+.sky p { color:var(--ink-2); line-height:1.65 }
+.sky :is(main,footer,dialog) a:not(.btn) { color:var(--player-ink); text-decoration-thickness:1px; text-underline-offset:3px }
+.sky button { font-family:inherit; cursor:pointer }
+.sky :focus-visible { outline:3px solid var(--game-ink); outline-offset:4px }
+.sky small { color:var(--ink-3); font-size:13px; line-height:1.5 }
+.sky .skip { position:fixed; top:-90px; left:8px; z-index:100; padding:10px; background:#fff }
+.sky .skip:focus { top:6px }
+.sky .topnav .links { justify-content:center; gap:clamp(13px,1.45vw,24px) }
+.sky .topnav .links a { color:var(--ink-2) }
+.sky .topnav .links a.on { border-color:var(--player); color:var(--player) }
+.sky .topnav .brand { font-size:18px }
+.sky .topnav .section-menu { display:none }
+.sky .agent { color:var(--player-ink); fill:var(--player-ink) }
+.sky .human { color:var(--turn-ink); fill:var(--turn-ink) }
+.sky .s { --series:var(--sky-s) }
+.sky .h { --series:var(--sky-h) }
+.sky .tie { --series:#c9d0dc }
+.sky .hero { display:grid; grid-template-columns:1fr 1.09fr; align-items:center; gap:clamp(32px,5vw,78px); padding:58px 0 54px }
+.sky .hero > *,.sky .time-grid > *,.sky .progress-grid > * { min-width:0 }
+.sky .kicker,.sky .caption { display:flex; align-items:center; gap:12px; font:400 12px/1.3 var(--mono); color:var(--ink-2); text-transform:uppercase; letter-spacing:.07em }
+.sky .kicker i { height:14px; width:1px; background:var(--rule-2) }
+.sky .kicker .playerbench { font:700 15px var(--sans); letter-spacing:-.03em; text-transform:none }
+.sky .hero h1 { font-size:clamp(40px,4.15vw,56px); letter-spacing:-.050em; line-height:1.1; margin:20px 0; white-space:nowrap }
+.sky .hero h1 .human { color:var(--turn) }
+.sky .versus { color:var(--ink-2); font-size:.67em; font-weight:500; letter-spacing:-.042em; vertical-align:.085em }
+.sky .hero .dek { color:var(--ink); font-size:clamp(19px,1.65vw,23px); font-weight:600; line-height:1.4; letter-spacing:-.015em; text-wrap:pretty }
+.sky .hero p + p { margin-top:12px; max-width:515px; font-size:16px }
+.sky .actions { display:flex; flex-wrap:wrap; margin:24px 0 27px; gap:12px }
+.sky .actions .btn { min-height:44px; padding-inline:18px; gap:10px; font-weight:600 }
+.sky .actions .primary { background:var(--player); color:#fff; border-color:var(--player) }
+.sky .actions .primary:hover { background:#4242b2 }
+.sky .findings { display:grid; gap:10px; margin:0; padding:18px 0 0; border-top:1px solid var(--rule); list-style:none; font:15px/1.5 var(--sans); color:var(--ink-2) }
+.sky .findings li { text-wrap:pretty; padding-left:12px; border-left:3px solid var(--player) }
+.sky .findings li:last-child { border-color:var(--turn) }
+.sky .findings strong { font-weight:700 }
+.sky .findings strong:not(.agent,.human) { color:var(--ink) }
+.sky .findings :is(.agent,.human) { white-space:nowrap }
+.sky .poster,.sky .preview { display:block; width:100%; border:0; padding:0; position:relative; background:#10161c; color:white; aspect-ratio:16/9; overflow:hidden; border-radius:8px; text-align:left }
+.sky .poster { box-shadow:0 9px 24px #19273513 }
+.sky .poster img,.sky .preview img { width:100%; height:100%; object-fit:cover; transition:transform .25s ease }
+.sky .poster:hover img,.sky .preview:hover img { transform:scale(1.025) }
+.sky .poster::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 45%,#080c1696 82%,#080c16da) }
+.sky .playmark { position:absolute; inset:50% auto auto 50%; display:grid; place-items:center; transform:translate(-50%,-50%); width:60px; height:60px; border:1px solid #ffffff90; border-radius:50%; background:#111626a6; color:#fff; z-index:1; transition:background .2s }
+.sky button:hover .playmark { background:var(--player) }
+.sky .playmark svg { width:24px; height:24px }
+.sky .poster-text { position:absolute; bottom:6%; left:4%; z-index:1 }
+.sky .poster-text strong { display:block; font-size:clamp(19px,2vw,26px); letter-spacing:-.03em }
+.sky .poster-text small { color:white; font-size:14px; display:block; margin-top:3px }
+.sky .speed { font:13px var(--mono); position:absolute; right:4%; bottom:7%; z-index:1 }
+.sky #featured-list { margin-top:14px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px }
+.sky #featured-list button { min-width:0; text-wrap:balance; line-height:1.3; display:flex; align-items:center; flex-direction:column; gap:7px; padding:0; border:0; background:none; font-size:13px; font-weight:500; color:var(--ink-2) }
+.sky #featured-list img { width:100%; height:clamp(40px,4.1vw,58px); object-fit:cover; border-radius:4px }
+.sky #featured-list button[aria-pressed=true] { color:var(--player); font-weight:700 }
+.sky #featured-list button[aria-pressed=true] img { outline:2px solid var(--player); outline-offset:2px }
+.sky #featured-list button:hover img { filter:brightness(1.1) }
+.sky .part,.sky .band { padding-block:56px }
+.sky .band { background:var(--panel); border-block:1px solid var(--rule) }
+.sky .heading,.sky .cardhead,.sky .demotitle,.sky .player-head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap }
+.sky main .introtext,.sky .subpart > p { font-size:17px; margin:12px 0 24px; max-width:900px; text-wrap:pretty }
+.sky .subpart { margin-top:42px; padding-top:38px; border-top:1px solid var(--rule-2) }
+.sky .key,.sky .key span,.sky .scatter-key,.sky .scatter-key span { display:flex; gap:16px; align-items:center; flex-wrap:wrap; color:var(--ink-2); font-size:14px }
+.sky .key span,.sky .scatter-key span { gap:7px }
+.sky .key span::before,.sky .scatter-key span::before { content:""; display:inline-block; width:10px; height:10px; background:var(--series); border-radius:50% }
+.sky #headline,.sky #clip-grid,.sky .method-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+.sky #headline article { padding:23px; border:1px solid var(--rule-2); border-radius:8px; background:#fff }
+.sky #headline article:nth-child(2) { border-color:var(--player-mid); background:var(--player-wash) }
+.sky .cardhead h3 { font-size:18px }
+.sky .cardhead { margin-bottom:21px; gap:5px 10px }
+.sky .cardhead span,.sky .confidence span { font-size:13px; color:var(--ink-3) }
+.sky .barline { display:grid; grid-template-columns:65px 1fr 70px; align-items:center; gap:10px; font-size:14px; color:var(--ink-2); margin-block:5px }
+.sky .barline i,.sky .meter i { height:9px; background:#e9edf3; border-radius:2px }
+.sky .barline b,.sky .meter b { display:block; height:100%; background:var(--series,#929ba8); border-radius:2px }
+.sky .barline strong { text-align:right; font-size:20px; line-height:1.4; color:var(--ink) }
+.sky .confidence { display:flex; gap:4px 12px; flex-wrap:wrap; justify-content:space-between; align-items:center; padding-top:14px; margin-top:18px; border-top:1px solid var(--rule-2) }
+.sky .confidence b { font-size:17px }
+.sky #headline article:nth-child(2) .confidence b { color:var(--player) }
+.sky main .footnote,.sky #demo-count,.sky #match-count { margin:16px 0 0; color:var(--ink-3); font-size:14px; max-width:1020px }
+.sky .seg button { padding:10px 16px; font-weight:600; color:var(--ink-2) }
+.sky .seg button[aria-pressed=true] { background:var(--player-wash); color:var(--player); box-shadow:inset 0 -2px var(--player) }
+.sky .seg button:focus-visible { outline-offset:-3px }
+.sky .fold { margin-top:22px; border-top:1px solid var(--rule); padding-top:14px }
+.sky .fold summary { font-size:15px; color:var(--player); font-weight:600; cursor:pointer; padding:6px 0 }
+.sky .fold p { margin:10px 0; max-width:900px }
+.sky .compare,.sky .cirow,.sky .gamerow,.sky .lbrow { display:grid; align-items:center; gap:18px; grid-template-columns:225px 1fr 88px 88px; padding:11px 0; font-size:15px; border-bottom:1px solid var(--rule); line-height:1.35 }
+.sky :is(.compare,.cirow,.gamerow,.lbrow) small { display:block; margin-top:3px; font-size:12px }
+.sky .compare strong,.sky .cirow > :last-child,.sky .gamerow > :not(:first-child) { text-align:right; font-weight:600 }
+.sky .axisrow,.sky .axisrow strong { color:var(--ink-3); font-size:13px; font-weight:500 }
+.sky .ruler { display:flex; justify-content:space-between }
+.sky .track,.sky .ci-track { position:relative; height:24px; background:linear-gradient(90deg,var(--rule-2) 1px,transparent 1px) 0 0/25% 100%; border-right:1px solid var(--rule-2) }
+.sky .track i,.sky .ci-track i { position:absolute; height:3px; top:calc(50% - 1.5px); background:#bcc4cf }
+.sky .track b { left:var(--value) }
+.sky .track b,.sky .ci-track b { position:absolute; width:13px; height:13px; background:var(--series); border-radius:50%; transform:translate(-50%,-50%); top:50%; box-shadow:0 0 0 1.5px white }
+.sky .cirow { grid-template-columns:225px 1fr 132px }
+.sky .ci-track::before,.sky .gamerow i::before { content:""; width:1px; background:#627087; height:100%; position:absolute; left:50% }
+.sky .ci-track i { background:#8892a0 }
+.sky .ci-track b { background:inherit }
+.sky .ci-track i.clear { background:var(--player) }
+.sky .progress-grid,.sky .time-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:50px }
+.sky .progress-grid .key,.sky .scatter-grid .key { margin-block:12px }
+.sky .progress-grid small,.sky .scatter-grid small { display:block; margin-top:12px }
+.sky .stackrow { margin:15px 0; font-size:14px }
+.sky .stackrow div { margin-top:5px; display:flex; overflow:hidden; border-radius:3px; gap:2px }
+.sky .stackrow b { text-align:center; background:var(--player); color:white; line-height:26px; font-weight:600; min-width:20px }
+.sky .stackrow b:nth-child(2) { background:#e1e5ec; color:var(--ink-2) }
+.sky .stackrow b:last-child { background:var(--turn-ink) }
+.sky :is(.progress-grid,.scatter-grid) .compare { grid-template-columns:150px 1fr 64px 64px; gap:12px; font-size:14px }
+.sky .overflow { overflow:auto; margin-top:14px; max-height:460px }
+.sky table { border-collapse:collapse; font-size:14px; width:100% }
+.sky :is(td,th) { text-align:left; font-weight:400; padding:8px 12px; border-bottom:1px solid var(--rule); white-space:nowrap }
+.sky thead th { font-weight:600; position:sticky; top:0; background:#eef1f6 }
+.sky :is(select,input[type=search]) { appearance:auto; background:white; border:1px solid var(--rule-2); border-radius:6px; padding:8px 10px; min-height:40px; font:500 14px var(--sans); color:var(--ink); min-width:0; max-width:100% }
+.sky .field,.sky .filterbar,.sky .slider { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--ink-2); flex-wrap:wrap }
+.sky #match-count { margin:0 }
+.sky .time-grid:not(.scatter-grid) { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center }
+.sky .time-grid h3 { font-size:18px }
+.sky .time-grid svg { display:block; width:100%; margin:12px 0 0; font:14px var(--sans); fill:var(--ink-2); overflow:visible }
+.sky .time-grid line { stroke:#d7dee7 }
+.sky #curve { cursor:crosshair; touch-action:pan-y }
+.sky #curve path { stroke:var(--series); fill:none; stroke-width:2.6 }
+.sky #cursor line { stroke:var(--ink-2); stroke-dasharray:4 4 }
+.sky #cursor circle { fill:var(--series); stroke:white; stroke-width:2 }
+.sky .slider { margin-top:16px; flex-wrap:nowrap }
+.sky .slider input { accent-color:var(--player); flex:1; min-width:30px; cursor:pointer }
+.sky .slider output { width:48px; text-align:right; color:var(--ink); font-weight:600 }
+.sky .readout { background:white; padding:28px; border-radius:8px; border:1px solid var(--rule) }
+.sky .readout h3 { margin-top:10px; font-size:26px }
+.sky .pair-read { display:flex; gap:15%; margin:14px 0; color:var(--ink-2); font-size:14px }
+.sky .pair-read b { font-size:32px; display:block; line-height:1.25 }
+.sky .readout hr { border:none; border-top:1px solid var(--rule); margin:20px 0 }
+.sky .readout p { font-size:15px; margin-top:7px }
+.sky .scatter-key { font-size:13px; gap:6px 14px }
+.sky .scatter-key span:first-child::before,.sky #ch-scatter .plan { background:var(--game); fill:var(--game) }
+.sky .scatter-key span:nth-child(2)::before,.sky #ch-scatter .act { background:var(--ink-2); fill:var(--ink-2) }
+.sky .scatter-key span:last-child::before { background:white; box-shadow:inset 0 0 0 1.5px var(--ink-2) }
+.sky #ch-scatter circle { stroke:white; stroke-width:1.3; cursor:pointer }
+.sky #ch-scatter circle.other { fill:white; stroke:var(--ink-2) }
+.sky #ch-scatter circle.picked { stroke:var(--ink); stroke-width:3 }
+.sky #point-info { margin-top:12px; padding:10px 12px; background:white; font-size:14px; border-left:3px solid var(--game) }
+.sky .gamerow { grid-template-columns:minmax(230px,1.1fr) 90px 90px minmax(200px,2fr); font-size:14px; padding-block:7px }
+.sky .gamerow div { display:flex; align-items:center; gap:14px }
+.sky .gamerow div:first-child { font-weight:500; gap:6px }
+.sky .gamerow small { display:inline; margin-left:10px; white-space:nowrap }
+.sky .gamerow button { display:grid; place-items:center; color:var(--player); background:var(--player-wash); border:0; border-radius:50%; padding:8px }
+.sky .gamerow .i { width:12px; height:12px }
+.sky .gamerow i { display:block; position:relative; height:24px; flex:1 }
+.sky .gamerow i b { position:absolute; top:5px; height:14px; background:var(--series); border-radius:2px }
+.sky .gamerow i .s { left:50% }
+.sky .gamerow i .h { right:50% }
+.sky .gamerow strong { width:58px }
+.sky #expand-games,.sky #more-clips { display:flex; margin:24px auto 0; justify-content:center }
+.sky .lbrow { grid-template-columns:1.2fr 1fr 1.25fr 1.25fr; padding-block:14px }
+.sky .lbrow .meter { display:grid; grid-template-columns:1fr 58px; text-align:right; gap:6px; align-items:center; font-weight:600 }
+.sky .meter i { height:12px; background:#e3e7ed }
+.sky .lbrow.axisrow span:nth-child(n+3) { text-align:right }
+.sky #clip-grid { margin-top:16px; row-gap:36px; gap:32px 24px }
+.sky .preview .playmark { width:42px; height:42px; background:#10161cba }
+.sky .preview .playmark svg { width:17px; height:17px }
+.sky .demotitle { margin:14px 0 6px; gap:8px }
+.sky .demotitle h3,.sky .player-head h3 { font-size:19px }
+.sky .demotitle small,.sky #player-info small { text-transform:capitalize }
+.sky #clip-grid article { display:flex; flex-direction:column }
+.sky #clip-grid article:target .preview { outline:3px solid var(--player); outline-offset:4px }
+.sky #clip-grid p { font-size:15px; line-height:1.55; margin-bottom:12px }
+.sky .score { display:grid; grid-template-columns:80px 1fr; gap:5px 12px; font-size:14px; line-height:1.5; border-top:1px solid var(--rule); padding-top:10px; margin-top:auto }
+.sky .score dt { font-weight:600 }
+.sky .method-grid { gap:36px; margin:32px 0 }
+.sky .method-grid h3 { font-size:18px }
+.sky .method-grid p { margin-top:10px; font-size:15px }
+.sky .foot { display:flex; margin-top:0; justify-content:space-between; padding:25px 0; font-size:14px; border:0 }
+.sky #player { color:var(--ink); border:0; padding:0; width:min(94vw,960px); max-width:none; max-height:94dvh; border-radius:10px }
+.sky:has(#player[open]) { overflow:hidden }
+.sky #player::backdrop { background:#0a1022bf }
+.sky .player-head { padding:6px 12px 6px 22px; position:sticky; top:0; background:white; z-index:1 }
+.sky #close { font-size:28px; background:none; border:none; color:var(--ink); width:44px; height:44px }
+.sky #player video { width:100%; max-height:60dvh; aspect-ratio:16/9; background:#10161c }
+.sky #player-info { padding:14px 22px; font-size:15px }
+.sky #player-info p { margin:0 0 10px }
+.sky #player-info .score { margin:10px 0 }
+.sky .demo-note { display:block; margin-top:8px; color:var(--ink-2); font-size:13px; line-height:1.45 }
+.sky #finish-note { margin-top:6px }
+.sky #player-info small { margin-left:10px }
+@media (min-width:941px) and (max-width:1100px) {
+ .sky #featured-list button { font-size:12px }
+}
+@media (max-width:1250px),(max-height:760px) {
+ .sky .topnav .links,.sky .topnav .acts { display:none }
+ .sky .topnav .section-menu { display:block; width:min(52%,250px) }
+}
+@media (max-width:1100px) {
+ .sky .hero { gap:30px; padding-block:40px }
+ .sky .hero p + p { font-size:15px }
+ .sky #headline { gap:12px }
+ .sky #headline article { padding:16px }
+ .sky .cardhead { flex-direction:column; align-items:start }
+ .sky .progress-grid,.sky .time-grid { gap:24px }
+ .sky :is(.progress-grid,.scatter-grid) .compare { grid-template-columns:122px 1fr 62px 62px; gap:8px }
+ .sky .ruler { font-size:11px }
+ .sky #clip-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .sky .method-grid { gap:22px }
+ .sky .cardhead h3 { font-size:16px }
+}
+@media (max-width:940px) {
+ .sky .wrap { width:min(740px,100% - 48px) }
+ .sky .hero,.sky .time-grid,.sky .time-grid:not(.scatter-grid),.sky .progress-grid,.sky .method-grid { grid-template-columns:minmax(0,1fr) }
+ .sky .hero h1 { font-size:clamp(32px,7.9vw,56px) }
+ .sky .hero p + p { max-width:none }
+ .sky #featured-list img { height:clamp(42px,8vw,68px) }
+ .sky #headline { grid-template-columns:1fr }
+ .sky .cardhead { flex-direction:row; align-items:center; margin-bottom:12px }
+ .sky .confidence { padding-top:8px; margin-top:10px }
+ .sky .barline { margin-block:2px }
+ .sky .compare,.sky .cirow { grid-template-columns:165px 1fr 68px 68px; gap:12px; font-size:14px }
+ .sky .cirow { grid-template-columns:170px 1fr 120px }
+ .sky .gamerow { grid-template-columns:minmax(150px,1fr) 70px 70px minmax(150px,1fr); gap:12px }
+ .sky .lbrow { font-size:14px; gap:16px }
+ .sky .lbrow .meter { grid-template-columns:1fr 50px }
+ .sky .readout { padding:20px }
+ .sky #ch-scatter { max-width:540px; margin:auto }
+ .sky .seg button { min-height:42px }
+}
+@media (max-width:650px) {
+ .sky .wrap { width:calc(100% - 36px) }
+ .sky .hero { padding-block:32px; gap:26px }
+ .sky .hero h1 { font-size:8.5vw; margin-block:16px }
+ .sky .hero .dek { font-size:18px }
+ .sky .kicker { font-size:10px; gap:9px }
+ .sky .actions { margin:18px 0 22px; gap:9px }
+ .sky .actions .btn { padding-inline:12px; font-size:14px }
+ .sky .findings { padding-top:15px; font-size:14px }
+ .sky .playmark { height:44px; width:44px }
+ .sky .playmark svg { width:18px; height:18px }
+ .sky .poster-text small,.sky .speed { font-size:11px }
+ .sky #featured-list { gap:7px }
+ .sky #featured-list button { font-size:11px; line-height:1.3 }
+ .sky .band,.sky .part { padding-block:34px }
+ .sky .heading { gap:12px }
+ .sky main .introtext,.sky .subpart > p { font-size:15px; margin-bottom:18px }
+ .sky .subpart { margin-top:28px; padding-top:26px }
+ .sky .key { font-size:13px }
+ .sky .compare,.sky :is(.progress-grid,.scatter-grid) .compare { grid-template-columns:minmax(0,1fr) 65px 65px; gap:10px; font-size:13px }
+ .sky .compare .ruler,.sky .track i { display:none }
+ .sky .compare .track { grid-column:1/-1; grid-row:2; height:12px; background:linear-gradient(var(--rule-2) 0 0) top/100% 4px no-repeat,linear-gradient(var(--rule-2) 0 0) bottom/100% 4px no-repeat; border:0 }
+ .sky .track b { left:0; top:0; width:var(--value); height:4px; transform:none; box-shadow:none; border-radius:2px }
+ .sky .track b.h { top:8px }
+ .sky .compare small { margin-top:2px; font-size:11px }
+ .sky .cirow { grid-template-columns:minmax(0,1fr) minmax(65px,.7fr) 105px; gap:6px; font-size:13px }
+ .sky .cirow small { font-size:11px }
+ .sky .field,.sky .filterbar { gap:8px }
+ .sky .filterbar :is(input,select) { flex:auto }
+ .sky .field select,.sky .filterbar :is(input,select) { font-size:16px; min-height:44px }
+ .sky .gamerow { grid-template-columns:minmax(0,1fr) 62px 57px 55px; gap:4px; font-size:12px }
+ .sky .gamerow small { display:block; margin:2px 0 0; font-size:11px }
+ .sky .gamerow:not(.axisrow) > div:last-child { display:contents }
+ .sky .gamerow strong { width:auto; text-align:right }
+ .sky .gamerow i { grid-column:1/-1; grid-row:2; height:12px; background:linear-gradient(var(--rule-2) 0 0) center/100% 4px no-repeat }
+ .sky .gamerow i b { top:3px; height:6px }
+ .sky .gamerow.axisrow span { font-size:11px }
+ .sky .lbrow .meter i { height:4px; display:block; margin-top:4px; order:1 }
+ .sky .gamerow div:first-child { gap:4px; overflow-wrap:anywhere }
+ .sky .lbrow { grid-template-columns:minmax(0,1fr) 70px 70px; gap:6px; font-size:13px }
+ .sky .lbrow > :nth-child(2) { grid-row:2; grid-column:1/-1; color:var(--ink-3); font-size:12px }
+ .sky .lbrow.axisrow > :nth-child(2) { display:none }
+ .sky .lbrow .meter { display:flex; flex-direction:column; gap:0; align-items:stretch }
+ .sky #clip-grid { grid-template-columns:1fr }
+ .sky .pair-read b { font-size:26px }
+ .sky .time-grid svg { font-size:17px }
+ .sky .time-grid svg text { letter-spacing:-.03em }
+ .sky .caption { font-size:11px }
+ .sky .readout { padding:16px }
+ .sky .score { grid-template-columns:66px 1fr }
+ .sky #player-info { padding:12px 15px }
+}
+@media (max-width:390px) {
+ .sky .actions { display:grid; grid-template-columns:1fr }
+ .sky .actions .btn { justify-content:center }
+ .sky .gamerow { grid-template-columns:1fr 1fr 1fr; row-gap:6px }
+ .sky .gamerow.axisrow span:first-child { display:none }
+ .sky .gamerow div:first-child { grid-column:1/-1; gap:8px }
+ .sky .gamerow small { display:inline; margin-left:8px }
+ .sky .gamerow i { grid-row:3 }
+ .sky .gamerow > span:nth-child(2) { text-align:left }
+ .sky .gamerow > span:nth-child(3) { text-align:center }
+ .sky .speed { top:8px; bottom:auto; background:#10161cba; padding:3px 6px; border-radius:4px }
+}
+@media (prefers-reduced-motion:reduce) {
+ .sky * { transition:none!important; scroll-behavior:auto!important }
+}
+.sky .compare:hover,.sky .gamerow:hover,.sky .cirow:hover { background:var(--player-wash) }
+.sky .hero .poster-text strong { text-shadow:0 1px 4px #0007 }
+.sky main .fold summary { min-height:38px }
+.sky .score dt { font-weight:600 }
+@media (max-width:650px) {
+ .sky .hero { padding-top:34px }
+ .sky .seg button { min-height:44px }
+ .sky #curve text { font-size:18px }
+ .sky .gamerow button { min-height:32px;min-width:32px }
+}
+
+/* Two synchronized comparisons, with a single active player. */
+.sky .rhythm { padding:40px 0 42px; border-top:1px solid var(--rule-2) }
+.sky .rhythm .heading { margin:12px 0 24px }
+.sky .rhythm-grid { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:clamp(24px,3.4vw,54px); align-items:start }
+.sky #rhythm-video { width:100%; aspect-ratio:16/9; border-radius:8px; background:#0b101a; scroll-margin-top:calc(var(--nav) + 20px) }
+.sky .rhythm #replay-note { margin-top:12px; line-height:1.5 }
+.sky .case-text p { font-size:16px; margin:10px 0 16px; line-height:1.55 }
+.sky .duel-grid { display:grid; grid-template-columns:1fr 1fr; padding:16px 0; margin:20px 0; border-block:1px solid var(--rule) }
+.sky .duel-grid div { display:grid; gap:4px; font-size:15px }
+.sky .duel-grid div+div { padding-left:24px; border-left:1px solid var(--rule) }
+.sky .duel-grid strong { font-size:32px; line-height:1.25; letter-spacing:-.02em }
+.sky .duel-grid span { color:var(--ink-2); font-size:14px }
+.sky .case-text .btn { min-height:44px }
+.sky .case-text .primary { background:var(--player); border-color:var(--player); color:white }
+.sky .case-text .primary:hover { background:#4646b9 }
+.sky .run-note { border-left:3px solid var(--turn); padding-left:15px }
+.sky .run-note+.run-note { border-color:var(--player) }
+.sky .run-note p { margin:2px 0 14px }
+.sky .rhythm .seg button { min-height:40px }
+.sky .rhythm .heading h2 { text-wrap:balance }
+@media(max-width:1000px){
+ .sky .rhythm-grid { grid-template-columns:1fr }
+ .sky .duel-grid { max-width:450px }
+}
+@media(max-width:650px){
+ .sky .rhythm { padding-block:30px }
+ .sky .rhythm .kicker { flex-wrap:wrap; row-gap:4px }
+ .sky .rhythm .heading { margin-bottom:16px }
+ .sky .rhythm .seg { display:flex; width:100% }
+ .sky .rhythm .seg button { flex:1; font-size:12px; line-height:1.3; padding:6px; min-height:44px }
+ .sky .rhythm-grid { gap:20px }
+ .sky .duel-grid strong { font-size:27px }
+ .sky .case-text p { font-size:15px }
+ .sky #featured-list { grid-template-columns:1fr 1fr 1.1fr 1.25fr .8fr; gap:6px }
+ .sky #featured-list button { font-size:clamp(10px,2.6vw,12px); overflow-wrap:anywhere }
+ .sky .poster-text small { font-size:10px }
+}

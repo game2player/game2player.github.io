@@ -66,7 +66,7 @@ function lazyChapter(id, init) {
   }, { rootMargin: "100% 0px" });
   observer.observe(section);
 }
-lazyChapter("leaderboard", async () => initBoard((await load("assets/results.json?v=arxiv-v1-models")).leaderboard));
+lazyChapter("leaderboard", async () => initBoard((await load("assets/results.json?v=arxiv-v1-models-ref2")).leaderboard));
 lazyChapter("loop", async () => {
   const [stories, [tiles]] = await Promise.all([load("assets/stories.json"), introData]);
   initLoop(stories, tiles);
@@ -74,7 +74,7 @@ lazyChapter("loop", async () => {
 lazyChapter("examples", async () => initExamples((await load("assets/data.json")).replays.filter(r => !HIDDEN_REPLAY_GAMES.has(r.game))));
 lazyChapter("players", async () => initPlayers(await load("assets/policy/index.json")));
 lazyChapter("dataset", async () => initDataset(await load("assets/dataset.json")));
-lazyChapter("results", async () => initResults(await load("assets/results.json?v=arxiv-v1-models")));
+lazyChapter("results", async () => initResults(await load("assets/results.json?v=arxiv-v1-models-ref2")));
 document.querySelectorAll(".transport button").forEach(b => b.setAttribute("aria-label", "Play or pause recording"));
 
 function observeAnimation(el, start, stop) {
@@ -106,8 +106,8 @@ function topOf(el) { return el.getBoundingClientRect().top + scrollY - navH(); }
 function initNav() {
   const intro = $("#intro"), links = [...document.querySelectorAll("#nav-links a")];
   const menu = $("#section-menu");
-  menu.innerHTML = `<option value="top">Overview</option>` + links.map(a => `<option value="${a.dataset.go}">${a.textContent}</option>`).join("");
-  menu.addEventListener("change", () => scrollTo({top: target(menu.value), behavior: reduce ? "instant" : "smooth"}));
+  menu.innerHTML = `<option value="top">Overview</option>` + links.map(a => `<option value="${a.dataset.go ? a.dataset.go : "href:" + a.getAttribute("href")}">${a.textContent}</option>`).join("");
+  menu.addEventListener("change", () => menu.value.startsWith("href:") ? location.href = menu.value.slice(5) : scrollTo({top: target(menu.value), behavior: reduce ? "instant" : "smooth"}));
   const IDS = ["abstract", "contributions", "leaderboard", "loop", "examples", "players", "dataset", "results", "cite"];
   const LINK = {};   // chapters shown under another chapter's link
   // the games are the regrouped wall, most of the way through the opening; a chapter lands
@@ -1763,7 +1763,7 @@ function initBoard(boards) {
   const cards = [...document.querySelectorAll(".lb[data-suite]")];
   cards.forEach(card => {
     // PlayerBench shows two decimals; GameWorld's published numbers have one
-    const rows = boards[card.dataset.suite], digits = card.dataset.suite === "GameWorld" ? 1 : 2;
+    const rows = boards[card.dataset.suite], refs = (boards.reference || {})[card.dataset.suite] || [], digits = card.dataset.suite === "GameWorld" ? 1 : 2;
     let key = "progress";
     const metric = $(".board-metric", card);
     metric.addEventListener("change", () => { key = metric.value; render(); });
@@ -1792,14 +1792,19 @@ function initBoard(boards) {
     document.fonts.ready.then(fitInterfaceLabels);
     function render() {
       card.dataset.metric = key; metric.value = key;
-      const sorted = [...rows].sort((a, b) => b[key] - a[key] || b.progress - a.progress);
+      const ranked = [...rows].sort((a, b) => b[key] - a[key] || b.progress - a.progress);
       let rank = 0;
-      sorted.forEach((r, i) => { if (!i || r[key] !== sorted[i - 1][key]) rank = i + 1; r.rank = rank; });
-      const top = Math.max(...rows.map(r => r[key]));
+      ranked.forEach((r, i) => { if (!i || r[key] !== ranked[i - 1][key]) rank = i + 1; r.rank = rank; });
+      // reference rows (real-time play, another protocol) sit in score order but take no rank
+      const sorted = [...ranked, ...refs].sort((a, b) => b[key] - a[key] || b.progress - a.progress);
+      const top = Math.max(...sorted.map(r => r[key]));
       const cell = (r, k) => k === key
         ? `<td class="n on"><div><span class="bar"><i style="width:${(r[k] / top * 100).toFixed(1)}%"></i></span><b>${r[k].toFixed(digits)}</b></div></td>`
         : `<td class="n">${r[k].toFixed(digits)}</td>`;
-      $("tbody", card).innerHTML = sorted.map(r => `<tr class="row-${r.kind}${r.harness === "player1" ? " published-protocol" : ""}"><td class="rk">${r.rank <= 3 ? `<span class="medal m${r.rank}">${r.rank}</span>` : r.rank}</td>
+      $("tbody", card).innerHTML = sorted.map(r => r.kind === "ref"
+        ? `<tr class="row-ref"><td class="rk" title="Not ranked: real-time play">–</td>
+        <td><div class="model-label"><div class="model-copy"><b><a href="${esc(r.link)}">${esc(r.name)}</a><span class="ref-tag">reference</span></b><span class="effort">${esc(r.note)}</span></div></div></td>${cell(r, "progress")}${cell(r, "success")}</tr>`
+        : `<tr class="row-${r.kind}${r.harness === "player1" ? " published-protocol" : ""}"><td class="rk">${r.rank <= 3 ? `<span class="medal m${r.rank}">${r.rank}</span>` : r.rank}</td>
         <td><div class="model-label">${modelIcon(r.name)}<div class="model-copy"><b>${esc(r.name)}</b><span class="effort">${boardNote(r)}${boardSource(r)}</span></div></div></td>${cell(r, "progress")}${cell(r, "success")}</tr>`).join("");
       card.querySelectorAll("th.sort").forEach(th => th.classList.toggle("on", th.dataset.k === key));
       fitInterfaceLabels();
