@@ -275,20 +275,18 @@ function gallery(){
   }
   target();addEventListener("hashchange",target);
 }
-// The participant recording stays local. A hosted report uses the participant's
-// tile counts beside the agent recording, with exactly the same chapter times.
 function rhythm(){
   const video=$("#rhythm-video"), duel=$("#duel"), retry=$("#retry");
-  const local=location.protocol==="file:";
-  const primary=local?"human_vs_skydives_2x":"offbeats_progress";
+  const primary="offbeats_progress";
   let current="";
   function select(mode,play){
     const second=mode==="offbeats_retry";
     if(mode!==current) {
       current=mode;
       video.pause();
-      video.poster=asset(mode===primary && local?"offbeats_title":mode)+".jpg";
-      video.src=asset(mode)+".mp4";
+      const version=second?"":"?v=duel2";
+      video.poster=asset(mode)+".jpg"+version;
+      video.src=asset(mode)+".mp4"+version;
       video.setAttribute("aria-label",second?"Skydive attempts 4 and 22, aligned at tile 65":"Human vs. Skydive on A Dance of Fire and Ice 2-X");
       duel.setAttribute("aria-pressed",!second);
       retry.setAttribute("aria-pressed",second);
@@ -297,7 +295,7 @@ function rhythm(){
       $("#retry-text").hidden=!second;
       $("#replay-note").textContent=second
         ?"0:14 · Both Skydive attempts play at real speed, aligned at tile 65. The left frame holds after the miss."
-        :"1:31 · "+(mode==="human_vs_skydives_2x"?"Human gameplay on the left, Skydive on the right.":"Human progress on the left, Skydive gameplay on the right.")+" Early attempts play at 12×. The final attempts are aligned at normal speed.";
+        :"1:31 · Human on the left, Skydive on the right. Earlier attempts play at 12×. The replay briefly holds Skydive’s view to align both winning runs at normal speed.";
     }
     if(play){
       document.querySelector("#player[open]")?.close();
@@ -309,9 +307,6 @@ function rhythm(){
     if(video.getBoundingClientRect().top<60 || video.getBoundingClientRect().bottom>innerHeight)
       $("#clip-human_vs_skydives").scrollIntoView({block:"start"});
   }
-  video.addEventListener("error",()=>{
-    if(current==="human_vs_skydives_2x")select("offbeats_progress",false);
-  });
   duel.onclick=$("#compare-players").onclick=()=>start(primary);
   retry.onclick=$("#compare-retries").onclick=()=>start("offbeats_retry");
   $("#watch-comparison").onclick=()=>start(primary);
