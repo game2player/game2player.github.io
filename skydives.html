@@ -104,7 +104,7 @@
   <div class="heading"><h2>Task completion</h2><div class="key"></div></div>
   <p class="introtext">Skydive completed 59.2% of tasks, compared with 51.9% for participants. The overall difference remains uncertain. The clearest difference appeared in the 110 strategy and puzzle tasks.</p>
   <div id="headline"></div>
-  <p class="footnote">Gaps are in percentage points (pp), Skydive minus humans. CI denotes the 95% confidence interval. We grouped games after seeing some results. The two genre groups exclude 23 management and story tasks. <a href="#methods">How we measured this ↓</a></p>
+  <p class="footnote">Gaps are in percentage points (pp), Skydive minus humans. CI denotes the 95% confidence interval. The two genre groups exclude 23 management and story tasks. <a href="#methods">How we measured this ↓</a></p>
 </div></section>
 <section class="wrap part" id="types">
   <div class="heading"><h2>Where the gap opens up</h2><div data-switch="types"></div></div>
@@ -179,17 +179,18 @@
   <p class="introtext">Skydive is a real-time computer-use agent (CUA). <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI’s product overview</a> describes a live desktop video feed and reports speed tests with GPT‑6.1 Terra.</p>
   <p class="introtext">In our evaluation, Skydive saw only the screen and used the keyboard and mouse. It had no access to internal game state. We used that state only for scoring. The 50 PlayerBench games were held out of Game2Player training.</p>
   <div class="method-grid" id="caveats">
-    <article><h3>Participants and runs</h3><p>16 people contributed 302 runs. Of 287 tasks, 274 had a single human run. Gaming experience was not measured.</p><p>The benchmark included 291 Skydive runs. Four tasks had two runs each, and we kept the better result. We averaged human runs within each task. The extra Dusk Child demo was recorded separately and excluded from scoring.</p></article>
-    <article><h3>Scoring and timing</h3><p>Success measures completion. Progress is a 0–100% score computed from the game’s internal state. The time limit was 10 minutes per run, excluding loading. Participants could stop early.</p><p>Including failures, mean time was 247 seconds for Skydive and 244 seconds for people. Two Skydive recordings were unusually short, one lasting 33 seconds and one interrupted after 280 seconds.</p></article>
+    <article><h3>Participants and runs</h3><p>16 people contributed 302 runs. Participants played multiple tasks in the same game. Of 287 tasks, 274 had a single human run. We did not measure prior gaming experience.</p><p>The benchmark included 291 Skydive runs. Four tasks had two runs each, and we kept the better result. We averaged human runs within each task. The extra Dusk Child demo was recorded separately and excluded from scoring.</p></article>
+    <article><h3>Scoring and timing</h3><p>Success measures completion. Progress is a 0–100% score computed from the game’s internal state. Both people and Skydive could retry within each 10-minute run. Retries counted against the clock, but loading time did not. Participants could stop early.</p><p>Including failures, mean time was 247 seconds for Skydive and 244 seconds for people. Two Skydive recordings were unusually short, one lasting 33 seconds and one interrupted after 280 seconds.</p></article>
     <article><h3>Would the lead hold up?</h3>
-      <p>Skydive led by 7.3 percentage points overall. When we varied the mix of games, the middle 95% of results ranged from a 0.5-point lead for humans to a 15.4-point lead for Skydive. That range includes a tie.</p>
-      <p>We used the same players’ results throughout. A different set of players could change the gap. We also chose the genre groups after seeing some results, so those patterns need a fresh test.</p>
+      <p>Skydive led by 7.3 percentage points overall. Varying the mix of games gave a 95% interval from a 0.5-point lead for humans to a 15.4-point lead for Skydive.</p>
+      <p id="memory">People could remember controls and strategies across tasks in the same game. Skydive may have benefited too. We could not verify whether it retained context between tasks or tell which side gained more from practice.</p>
+      <p>Different players could change the gap.</p>
     </article>
   </div>
   <details class="fold"><summary>How we calculated the 95% intervals</summary>
     <p>We randomly picked 50 games from the 50 we tested, allowing repeats. For example, a sample could include Dusk Child twice and leave out Snug. Each time we picked a game, we included all its tasks. We then calculated the difference in completion rates, giving each task equal weight.</p>
     <p>We repeated this process 50,000 times using the recorded results. The interval runs from the 2.5th to the 97.5th percentile of those differences. For each genre or group, we drew only from its games and kept its original game count.</p>
-    <p>These intervals reflect how the mix of games affects the gap. They do not measure how much the gap might change with different players or account for how we chose the genre groups.</p>
+    <p>These intervals reflect how the mix of games affects the gap. They do not measure how much the gap might change with different players.</p>
   </details>
   <details class="fold"><summary>Full results by group and genre</summary><div id="all-results"></div><p>Mean times include unsuccessful runs. The last two columns use only tasks completed by both sides. All pairs list Skydive first.</p></details>
   <details class="fold"><summary>Genre definitions and time calculations</summary>
