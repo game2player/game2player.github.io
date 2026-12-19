@@ -197,8 +197,11 @@ function games(){
   switcher("games",p=>{progress=p;draw()});
 }
 function leaderboard(){
-  const rows=[...R.realtime,...R.paused];
-  $("#ch-realtime").innerHTML='<div class="lbrow axisrow"><span>Player</span><span>Setting</span><span>Success</span><span>Progress</span></div>'+rows.map(r=>`<div class="lbrow"><div><b>${esc(r.name)}</b><small>${esc(r.note||"")}</small></div><span>${r.k?"Real time · 10 min":"Paused · ≤100 steps"}</span>${[r.s,r.p].map(p=>`<div class="meter ${r.k||""}"><i><b style="width:${p}%"></b></i>${percent(p)}</div>`).join("")}</div>`).join("");
+  const rows=[...R.realtime.map(r=>({...r,setting:"Real time · 10 min"})),
+              ...R.paused.map(r=>({...r,setting:"Paused · ≤100 steps"}))];
+  const meter=(v,key)=>`<div class="meter ${key||""}"><i><b style="width:${v}%"></b></i>${v.toFixed(2)}%</div>`;
+  $("#ch-realtime").innerHTML='<div class="lbrow axisrow"><span>Player</span><span>Setting</span><span>Success</span><span>Progress</span></div>'+
+    rows.map(r=>`<div class="lbrow"><div><b>${esc(r.name)}</b><small>${esc(r.note||"")}</small></div><span>${r.setting}</span>${meter(r.s,r.k)}${meter(r.p,r.k)}</div>`).join("");
 }
 const featured = [
   ["kingdom_rush", "Three stars · Skydive 2:24 · Human 5:03"],

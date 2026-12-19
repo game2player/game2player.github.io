@@ -66,7 +66,7 @@ function lazyChapter(id, init) {
   }, { rootMargin: "100% 0px" });
   observer.observe(section);
 }
-lazyChapter("leaderboard", async () => initBoard((await load("assets/results.json?v=arxiv-v1-models-ref2")).leaderboard));
+lazyChapter("leaderboard", async () => initBoard((await load("assets/results.json?v=arxiv-v1-models-ref3")).leaderboard));
 lazyChapter("loop", async () => {
   const [stories, [tiles]] = await Promise.all([load("assets/stories.json"), introData]);
   initLoop(stories, tiles);
@@ -74,7 +74,7 @@ lazyChapter("loop", async () => {
 lazyChapter("examples", async () => initExamples((await load("assets/data.json")).replays.filter(r => !HIDDEN_REPLAY_GAMES.has(r.game))));
 lazyChapter("players", async () => initPlayers(await load("assets/policy/index.json")));
 lazyChapter("dataset", async () => initDataset(await load("assets/dataset.json")));
-lazyChapter("results", async () => initResults(await load("assets/results.json?v=arxiv-v1-models-ref2")));
+lazyChapter("results", async () => initResults(await load("assets/results.json?v=arxiv-v1-models-ref3")));
 document.querySelectorAll(".transport button").forEach(b => b.setAttribute("aria-label", "Play or pause recording"));
 
 function observeAnimation(el, start, stop) {

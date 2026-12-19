@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Libre+Franklin:wght@400;500;600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261219-ref">
-<link rel="stylesheet" href="skydives.css?v=20261219k">
+<link rel="stylesheet" href="skydives.css?v=astra1">
 </head>
 <body class="nav-on sky">
 <a class="skip" href="#overview">Skip to report</a>
@@ -65,7 +65,7 @@
 <section id="clip-human_vs_skydives" class="wrap rhythm">
   <div class="kicker"><span class="playerbench">A Dance of Fire and Ice</span><i></i> 2-X · Offbeats</div>
   <div class="heading">
-    <h2>More attempts, 49 seconds faster</h2>
+    <h2>Did Skydive learn from a missed beat?</h2>
     <div class="seg" role="group" aria-label="Choose a replay">
       <button id="duel" aria-pressed="true" aria-controls="rhythm-video">Human vs. Skydive</button>
       <button id="retry" aria-pressed="false" aria-controls="rhythm-video">Attempt 4 vs. 22</button>
@@ -80,13 +80,13 @@
     </div>
     <div class="case-text">
       <div id="duel-text">
-        <h3>How Skydive adapted after a miss</h3>
-        <p>On attempt 4, Skydive missed the tempo change at tile 69. It kept trying. On attempt 22, it cut the time between taps in half at the same turn and cleared all 145 tiles.</p>
+        <h3>10 more attempts, 49 seconds faster</h3>
+        <p>On attempt 4, Skydive missed the tempo change at tile 69. On attempt 22, it doubled its tapping speed at that same turn and cleared all 145 tiles.</p>
         <div class="duel-grid">
           <div><b class="human">Human</b><strong>4:43.4</strong><span>12 attempts</span></div>
           <div><b class="agent">Skydive</b><strong>3:54.4</strong><span>22 attempts</span></div>
         </div>
-        <p>Why did more attempts take less time? In 11 of Skydive’s 21 misses, the counter still read 0/145. Skydive began its winning attempt at 2:52.7, a full 49 seconds before the human at 3:41.7.</p>
+        <p>How did Skydive finish sooner? Eleven of its attempts ended with the counter still at 0/145. Its winning run started at 2:52.7, while the human’s started at 3:41.7.</p>
         <button class="btn primary" id="compare-retries"><svg class="i"><use href="#play"/></svg>Watch the timing change · 14 s</button>
       </div>
       <div id="retry-text" hidden>
@@ -164,9 +164,9 @@
 </section>
 <section class="band" id="realtime"><div class="wrap">
   <h2>Real time vs paused</h2>
-  <p class="introtext">Skydive and humans played continuously for up to 10 minutes per task. For ranked models on the <a href="index.html#leaderboard">PlayerBench leaderboard</a>, the game paused between decisions. The different time and action limits make this a reference comparison.</p>
+  <p class="introtext">With 10 minutes per task in real time, Skydive completed <strong>59.23%</strong> of tasks and GPT-6.3 Astra (Low) completed <strong>44.85%</strong>. Both exceeded the best paused success rate on the <a href="index.html#leaderboard">PlayerBench leaderboard</a>, <strong>41.11%</strong> for Claude Opus 5.5.</p>
   <div id="ch-realtime"></div>
-  <p class="footnote">All five rows use the leaderboard’s scoring rules. Success gives each task equal weight. Progress gives each game equal weight. The three paused configurations had the highest success rates in this snapshot.</p>
+  <p class="footnote">All rows cover the same 287 tasks across 50 games. Success weights each task equally. Progress weights each game equally. The game paused while ranked models made decisions. Their step limit differs from the real-time budget, so this comparison cannot isolate the effect of pausing.</p>
 </div></section>
 <section class="wrap part" id="clips">
   <div class="heading"><h2>Gameplay demos</h2><div class="filterbar"><select id="outcome" aria-label="Filter by Skydive result"><option value="">All outcomes</option><option value="yes">Completed</option><option value="no">Unfinished</option></select><select id="level" aria-label="Filter by difficulty"><option value="">All difficulties</option></select><select id="category" aria-label="Filter demos by genre"><option value="">All genres</option></select></div></div>
@@ -202,7 +202,7 @@
 <footer class="wrap foot"><a href="index.html">← Back to Game2Player</a><a href="#overview">Back to top ↑</a></footer>
 <dialog id="player" aria-labelledby="player-name"><div class="player-head"><h3 id="player-name"></h3><button id="close" aria-label="Close video">×</button></div><video playsinline controls preload="none"></video><div id="player-info"></div></dialog>
 <script src="assets/skydives/data.js?v=20261219"></script>
-<script src="assets/skydives/report-data.js?v=20261219h"></script>
-<script src="skydives.js?v=duel2"></script>
+<script src="assets/skydives/report-data.js?v=astra1"></script>
+<script src="skydives.js?v=astra1"></script>
 </body>
 </html>
